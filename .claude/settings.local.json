@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ant -q compile)",
+      "Bash(ant compile *)",
+      "PowerShell(javac *)",
+      "PowerShell(Get-ChildItem *)"
+    ]
+  }
+}

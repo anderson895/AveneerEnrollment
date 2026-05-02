@@ -3,98 +3,137 @@ package enrollment.ui;
 import enrollment.dao.StudentDAO;
 import enrollment.model.Student;
 
-import javax.swing.*;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
 import java.util.List;
 
 public class ArchiveFrame extends javax.swing.JFrame {
 
     private final StudentDAO dao = new StudentDAO();
     private DefaultTableModel model;
-    private JTable table;
 
     public ArchiveFrame() {
         initComponents();
+        buildTable();
+        applyTheme();
         setLocationRelativeTo(null);
         load();
     }
 
-    private void initComponents() {
-        setTitle("Aveneer SHS - Archive (Soft-deleted)");
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(900, 520);
-        getContentPane().setBackground(Theme.BG_LIGHT);
-        setLayout(null);
-
-        JLabel title = new JLabel("Archived Student Records");
-        title.setFont(Theme.H1);
-        title.setForeground(Theme.PINK_DARK);
-        title.setBounds(20, 10, 800, 32);
-        add(title);
-
-        JLabel sub = new JLabel(
-            "<html>Records here are <i>soft-deleted</i>. "
-          + "Admin can <b>Restore</b> them back to active enrollment, "
-          + "or <b>Permanently Delete</b> (this is the system's only true delete).</html>");
-        sub.setForeground(Theme.TEXT_DARK);
-        sub.setBounds(20, 45, 860, 50);
-        add(sub);
-
-        model = new DefaultTableModel(new Object[]{
-                "ID","LRN","Full Name","Gender","Grade","Strand","Type","SY"
-        }, 0) {
+    private void buildTable() {
+        tblArchive = new javax.swing.JTable();
+        tblArchive.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        tblArchive.setModel(new javax.swing.table.DefaultTableModel(
+                new Object[][]{},
+                new String[]{"ID", "LRN", "Full Name", "Gender", "Grade", "Strand", "Type", "School Year"}
+        ) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
-        };
-        table = new JTable(model);
-        table.setRowHeight(22);
-        table.setFont(Theme.BODY);
-        table.getTableHeader().setBackground(Theme.PINK_PRIMARY);
-        table.getTableHeader().setFont(Theme.BTN);
-
-        JScrollPane sp = new JScrollPane(table);
-        sp.setBounds(20, 110, 860, 290);
-        add(sp);
-
-        JButton btnRestore = new JButton("Restore");
-        styleBtn(btnRestore);
-        btnRestore.setBounds(20, 420, 200, 40);
-        add(btnRestore);
-
-        JButton btnDelete = new JButton("Permanently Delete");
-        styleBtn(btnDelete);
-        btnDelete.setBackground(new Color(231, 84, 128));
-        btnDelete.setForeground(Color.WHITE);
-        btnDelete.setBounds(240, 420, 220, 40);
-        add(btnDelete);
-
-        JButton btnRefresh = new JButton("Refresh");
-        styleBtn(btnRefresh);
-        btnRefresh.setBounds(680, 420, 200, 40);
-        add(btnRefresh);
-
-        btnRestore.addActionListener(e -> {
-            int row = table.getSelectedRow();
-            if (row < 0) { msg("Select a row first."); return; }
-            int id = (Integer) model.getValueAt(row, 0);
-            if (dao.restore(id)) { msg("Restored back to active list."); load(); }
         });
+        tblArchive.setRowHeight(24);
+        scrollPane.setViewportView(tblArchive);
+    }
 
-        btnDelete.addActionListener(e -> {
-            int row = table.getSelectedRow();
-            if (row < 0) { msg("Select a row first."); return; }
-            int id = (Integer) model.getValueAt(row, 0);
-            int c = JOptionPane.showConfirmDialog(this,
-                "Permanently DELETE this archived record?\nThis cannot be undone.",
-                "Confirm Delete", JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
-            if (c == JOptionPane.YES_OPTION && dao.deletePermanently(id)) {
-                msg("Record deleted permanently.");
-                load();
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblTitle = new javax.swing.JLabel();
+        lblSub = new javax.swing.JLabel();
+        scrollPane = new javax.swing.JScrollPane();
+        btnRestore = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnRefresh = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Aveneer SHS - Archive (Soft-deleted)");
+        setBackground(new java.awt.Color(255, 228, 235));
+        getContentPane().setLayout(null);
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(231, 84, 128));
+        lblTitle.setText("Archived Student Records");
+        getContentPane().add(lblTitle);
+        lblTitle.setBounds(20, 10, 800, 32);
+
+        lblSub.setForeground(new java.awt.Color(70, 30, 50));
+        lblSub.setText("<html>Records here are <i>soft-deleted</i>. Admin can <b>Restore</b> them back to active enrollment, or <b>Permanently Delete</b> (this is the system's only true delete).</html>");
+        getContentPane().add(lblSub);
+        lblSub.setBounds(20, 45, 860, 50);
+        getContentPane().add(scrollPane);
+        scrollPane.setBounds(20, 110, 860, 290);
+
+        btnRestore.setBackground(new java.awt.Color(255, 182, 193));
+        btnRestore.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnRestore.setForeground(new java.awt.Color(70, 30, 50));
+        btnRestore.setText("Restore");
+        btnRestore.setFocusPainted(false);
+        btnRestore.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRestoreActionPerformed(evt);
             }
         });
+        getContentPane().add(btnRestore);
+        btnRestore.setBounds(20, 420, 200, 40);
 
-        btnRefresh.addActionListener(e -> load());
+        btnDelete.setBackground(new java.awt.Color(231, 84, 128));
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnDelete.setText("Permanently Delete");
+        btnDelete.setFocusPainted(false);
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnDelete);
+        btnDelete.setBounds(240, 420, 220, 40);
+
+        btnRefresh.setBackground(new java.awt.Color(255, 182, 193));
+        btnRefresh.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnRefresh.setForeground(new java.awt.Color(70, 30, 50));
+        btnRefresh.setText("Refresh");
+        btnRefresh.setFocusPainted(false);
+        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefreshActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnRefresh);
+        btnRefresh.setBounds(680, 420, 200, 40);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRestoreActionPerformed(java.awt.event.ActionEvent evt) {
+        int row = tblArchive.getSelectedRow();
+        if (row < 0) { msg("Select a row first."); return; }
+        int id = (Integer) model.getValueAt(row, 0);
+        if (dao.restore(id)) { msg("Restored back to active list."); load(); }
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {
+        int row = tblArchive.getSelectedRow();
+        if (row < 0) { msg("Select a row first."); return; }
+        int id = (Integer) model.getValueAt(row, 0);
+        int c = JOptionPane.showConfirmDialog(this,
+            "Permanently DELETE this archived record?\nThis cannot be undone.",
+            "Confirm Delete", JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE);
+        if (c == JOptionPane.YES_OPTION && dao.deletePermanently(id)) {
+            msg("Record deleted permanently.");
+            load();
+        }
+    }
+
+    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {
+        load();
+    }
+
+    private void applyTheme() {
+        getContentPane().setBackground(Theme.BG_LIGHT);
+        tblArchive.getTableHeader().setBackground(Theme.PINK_PRIMARY);
+        tblArchive.getTableHeader().setFont(Theme.BTN);
+        model = (DefaultTableModel) tblArchive.getModel();
     }
 
     private void load() {
@@ -113,11 +152,14 @@ public class ArchiveFrame extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, t);
     }
 
-    private void styleBtn(JButton b) {
-        b.setBackground(Theme.PINK_PRIMARY);
-        b.setForeground(Theme.TEXT_DARK);
-        b.setFont(Theme.BTN);
-        b.setFocusPainted(false);
-        b.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-    }
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnRefresh;
+    private javax.swing.JButton btnRestore;
+    private javax.swing.JLabel lblSub;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JScrollPane scrollPane;
+    // End of variables declaration//GEN-END:variables
+
+    private javax.swing.JTable tblArchive;
 }

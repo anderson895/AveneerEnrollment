@@ -3,68 +3,90 @@ package enrollment.ui;
 import enrollment.dao.UserDAO;
 
 import javax.swing.*;
-import java.awt.*;
 
 public class SignUpFrame extends javax.swing.JFrame {
 
     public SignUpFrame() {
         initComponents();
+        buildUI();
         setLocationRelativeTo(null);
     }
 
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Aveneer SHS - Sign Up");
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 500, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 460, Short.MAX_VALUE)
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // End of variables declaration//GEN-END:variables
+
+    private void buildUI() {
         setSize(500, 460);
+        getContentPane().setLayout(null);
         getContentPane().setBackground(Theme.BG_LIGHT);
-        setLayout(null);
 
         JLabel title = new JLabel("Create New Account", SwingConstants.CENTER);
         title.setFont(Theme.H1);
         title.setForeground(Theme.PINK_DARK);
         title.setBounds(20, 20, 460, 32);
-        add(title);
+        getContentPane().add(title);
 
         JLabel sub = new JLabel("Aveneer SHS Enrollment System", SwingConstants.CENTER);
         sub.setFont(Theme.BODY);
         sub.setForeground(Theme.TEXT_DARK);
         sub.setBounds(20, 55, 460, 20);
-        add(sub);
+        getContentPane().add(sub);
 
         addLabel("Full Name:", 80, 100);
         JTextField txtFullName = new JTextField();
         txtFullName.setBounds(190, 100, 230, 28);
-        add(txtFullName);
+        getContentPane().add(txtFullName);
 
         addLabel("Username:", 80, 140);
         JTextField txtUsername = new JTextField();
         txtUsername.setBounds(190, 140, 230, 28);
-        add(txtUsername);
+        getContentPane().add(txtUsername);
 
         addLabel("Password:", 80, 180);
         JPasswordField txtPassword = new JPasswordField();
         txtPassword.setBounds(190, 180, 230, 28);
-        add(txtPassword);
+        getContentPane().add(txtPassword);
 
         addLabel("Confirm Password:", 60, 220);
         JPasswordField txtConfirm = new JPasswordField();
         txtConfirm.setBounds(190, 220, 230, 28);
-        add(txtConfirm);
+        getContentPane().add(txtConfirm);
 
         addLabel("Sign up as:", 80, 260);
         JComboBox<String> cmbRole = new JComboBox<>(new String[]{"STUDENT", "ADMIN"});
         cmbRole.setBounds(190, 260, 230, 28);
-        add(cmbRole);
+        getContentPane().add(cmbRole);
 
         JButton btnSignUp = new JButton("REGISTER");
         styleBtn(btnSignUp);
         btnSignUp.setBounds(190, 320, 110, 36);
-        add(btnSignUp);
+        getContentPane().add(btnSignUp);
 
         JButton btnCancel = new JButton("CANCEL");
         styleBtn(btnCancel);
         btnCancel.setBounds(310, 320, 110, 36);
-        add(btnCancel);
+        getContentPane().add(btnCancel);
 
         btnCancel.addActionListener(e -> dispose());
 
@@ -114,7 +136,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         JLabel lbl = new JLabel(text);
         lbl.setFont(Theme.BODY);
         lbl.setBounds(x, y, 130, 24);
-        add(lbl);
+        getContentPane().add(lbl);
     }
 
     private void styleBtn(JButton b) {

@@ -3,8 +3,8 @@ package enrollment.ui;
 import enrollment.dao.StudentDAO;
 import enrollment.model.Student;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
 
 public class ViewInfoFrame extends javax.swing.JFrame {
 
@@ -13,66 +13,106 @@ public class ViewInfoFrame extends javax.swing.JFrame {
     public ViewInfoFrame(Student loginStudent) {
         this.loginStudent = loginStudent;
         initComponents();
+        applyTheme();
         setLocationRelativeTo(null);
         loadInfo();
     }
 
-    private JLabel lblName, lblLrn, lblGender, lblBirth, lblAddress,
-                   lblContact, lblEmail, lblGrade, lblStrand, lblType, lblSY;
-
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
+        lblTitle = new javax.swing.JLabel();
+        lblSub = new javax.swing.JLabel();
+        lblNameKey = new javax.swing.JLabel();
+        lblName = new javax.swing.JLabel();
+        lblLrnKey = new javax.swing.JLabel();
+        lblLrn = new javax.swing.JLabel();
+        lblGenderKey = new javax.swing.JLabel();
+        lblGender = new javax.swing.JLabel();
+        lblBirthKey = new javax.swing.JLabel();
+        lblBirth = new javax.swing.JLabel();
+        lblAddressKey = new javax.swing.JLabel();
+        lblAddress = new javax.swing.JLabel();
+        lblContactKey = new javax.swing.JLabel();
+        lblContact = new javax.swing.JLabel();
+        lblEmailKey = new javax.swing.JLabel();
+        lblEmail = new javax.swing.JLabel();
+        lblGradeKey = new javax.swing.JLabel();
+        lblGrade = new javax.swing.JLabel();
+        lblStrandKey = new javax.swing.JLabel();
+        lblStrand = new javax.swing.JLabel();
+        lblTypeKey = new javax.swing.JLabel();
+        lblType = new javax.swing.JLabel();
+        lblSYKey = new javax.swing.JLabel();
+        lblSY = new javax.swing.JLabel();
+        btnClose = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Aveneer SHS - My Information (Read Only)");
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(560, 540);
-        getContentPane().setBackground(Theme.BG_LIGHT);
-        setLayout(null);
+        setBackground(new java.awt.Color(255, 228, 235));
+        getContentPane().setLayout(null);
 
-        JLabel title = new JLabel("My Enrollment Information");
-        title.setFont(Theme.H1);
-        title.setForeground(Theme.PINK_DARK);
-        title.setBounds(20, 15, 520, 32);
-        add(title);
+        lblTitle.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 26));
+        lblTitle.setForeground(new java.awt.Color(231, 84, 128));
+        lblTitle.setText("My Enrollment Information");
+        getContentPane().add(lblTitle);
+        lblTitle.setBounds(20, 15, 520, 32);
 
-        JLabel sub = new JLabel("(Read-only. Contact admin for changes.)");
-        sub.setFont(new Font("Segoe UI", Font.ITALIC, 12));
-        sub.setForeground(Theme.TEXT_DARK);
-        sub.setBounds(20, 50, 520, 20);
-        add(sub);
+        lblSub.setFont(new java.awt.Font("Segoe UI", java.awt.Font.ITALIC, 12));
+        lblSub.setForeground(new java.awt.Color(70, 30, 50));
+        lblSub.setText("(Read-only. Contact admin for changes.)");
+        getContentPane().add(lblSub);
+        lblSub.setBounds(20, 50, 520, 20);
 
-        lblName    = row("Full Name:",     85);
-        lblLrn     = row("LRN:",          120);
-        lblGender  = row("Gender:",       155);
-        lblBirth   = row("Birthdate:",    190);
-        lblAddress = row("Address:",      225);
-        lblContact = row("Contact:",      260);
-        lblEmail   = row("Email:",        295);
-        lblGrade   = row("Grade Level:",  330);
-        lblStrand  = row("Strand:",       365);
-        lblType    = row("Enrollee Type:",400);
-        lblSY      = row("School Year:",  435);
+        addRow(lblNameKey,    "Full Name:",     lblName,    85);
+        addRow(lblLrnKey,     "LRN:",           lblLrn,     120);
+        addRow(lblGenderKey,  "Gender:",        lblGender,  155);
+        addRow(lblBirthKey,   "Birthdate:",     lblBirth,   190);
+        addRow(lblAddressKey, "Address:",       lblAddress, 225);
+        addRow(lblContactKey, "Contact:",       lblContact, 260);
+        addRow(lblEmailKey,   "Email:",         lblEmail,   295);
+        addRow(lblGradeKey,   "Grade Level:",   lblGrade,   330);
+        addRow(lblStrandKey,  "Strand:",        lblStrand,  365);
+        addRow(lblTypeKey,    "Enrollee Type:", lblType,    400);
+        addRow(lblSYKey,      "School Year:",   lblSY,      435);
 
-        JButton btnClose = new JButton("Close");
-        btnClose.setBackground(Theme.PINK_PRIMARY);
-        btnClose.setFont(Theme.BTN);
-        btnClose.setForeground(Theme.TEXT_DARK);
+        btnClose.setBackground(new java.awt.Color(255, 182, 193));
+        btnClose.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        btnClose.setForeground(new java.awt.Color(70, 30, 50));
+        btnClose.setText("Close");
         btnClose.setFocusPainted(false);
-        btnClose.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
+        btnClose.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCloseActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnClose);
         btnClose.setBounds(220, 475, 120, 32);
-        add(btnClose);
-        btnClose.addActionListener(e -> dispose());
+
+        setSize(new java.awt.Dimension(560, 540));
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void addRow(javax.swing.JLabel keyLbl, String text,
+                        javax.swing.JLabel valLbl, int y) {
+        keyLbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        keyLbl.setText(text);
+        getContentPane().add(keyLbl);
+        keyLbl.setBounds(30, y, 130, 24);
+
+        valLbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        valLbl.setText("-");
+        getContentPane().add(valLbl);
+        valLbl.setBounds(170, y, 360, 24);
     }
 
-    private JLabel row(String labelText, int y) {
-        JLabel lbl = new JLabel(labelText);
-        lbl.setFont(Theme.BTN);
-        lbl.setBounds(30, y, 130, 24);
-        add(lbl);
+    private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {
+        dispose();
+    }
 
-        JLabel val = new JLabel("-");
-        val.setFont(Theme.BODY);
-        val.setBounds(170, y, 360, 24);
-        add(val);
-        return val;
+    private void applyTheme() {
+        getContentPane().setBackground(Theme.BG_LIGHT);
+        btnClose.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
     }
 
     private void loadInfo() {
@@ -99,4 +139,32 @@ public class ViewInfoFrame extends javax.swing.JFrame {
     }
 
     private String safe(String v) { return (v == null || v.isEmpty()) ? "-" : v; }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnClose;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblAddressKey;
+    private javax.swing.JLabel lblBirth;
+    private javax.swing.JLabel lblBirthKey;
+    private javax.swing.JLabel lblContact;
+    private javax.swing.JLabel lblContactKey;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblEmailKey;
+    private javax.swing.JLabel lblGender;
+    private javax.swing.JLabel lblGenderKey;
+    private javax.swing.JLabel lblGrade;
+    private javax.swing.JLabel lblGradeKey;
+    private javax.swing.JLabel lblLrn;
+    private javax.swing.JLabel lblLrnKey;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblNameKey;
+    private javax.swing.JLabel lblSY;
+    private javax.swing.JLabel lblSYKey;
+    private javax.swing.JLabel lblStrand;
+    private javax.swing.JLabel lblStrandKey;
+    private javax.swing.JLabel lblSub;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblType;
+    private javax.swing.JLabel lblTypeKey;
+    // End of variables declaration//GEN-END:variables
 }
