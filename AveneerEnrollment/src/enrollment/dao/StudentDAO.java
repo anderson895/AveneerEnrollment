@@ -39,6 +39,20 @@ public class StudentDAO {
         return null;
     }
 
+    public Student findById(int studentId) {
+        String sql = "SELECT * FROM students WHERE student_id = ?";
+        try (Connection c = DBConnection.get();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return map(rs);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return null;
+    }
+
     public List<Student> search(String keyword) {
         List<Student> list = new ArrayList<>();
         String sql = "SELECT * FROM students "
@@ -92,26 +106,27 @@ public class StudentDAO {
     }
 
     public boolean update(Student s) {
-        String sql = "UPDATE students SET lrn=?, first_name=?, last_name=?, middle_name=?, "
+        String sql = "UPDATE students SET user_id=?, lrn=?, first_name=?, last_name=?, middle_name=?, "
                    + "gender=?, birthdate=?, address=?, contact=?, email=?, "
                    + "grade_level=?, strand=?, enrollee_type=?, school_year=? "
                    + "WHERE student_id=?";
         try (Connection c = DBConnection.get();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, s.getLrn());
-            ps.setString(2, s.getFirstName());
-            ps.setString(3, s.getLastName());
-            ps.setString(4, s.getMiddleName());
-            ps.setString(5, s.getGender());
-            ps.setString(6, s.getBirthdate());
-            ps.setString(7, s.getAddress());
-            ps.setString(8, s.getContact());
-            ps.setString(9, s.getEmail());
-            ps.setString(10, s.getGradeLevel());
-            ps.setString(11, s.getStrand());
-            ps.setString(12, s.getEnrolleeType());
-            ps.setString(13, s.getSchoolYear());
-            ps.setInt(14, s.getStudentId());
+            if (s.getUserId() > 0) ps.setInt(1, s.getUserId()); else ps.setNull(1, Types.INTEGER);
+            ps.setString(2, s.getLrn());
+            ps.setString(3, s.getFirstName());
+            ps.setString(4, s.getLastName());
+            ps.setString(5, s.getMiddleName());
+            ps.setString(6, s.getGender());
+            ps.setString(7, s.getBirthdate());
+            ps.setString(8, s.getAddress());
+            ps.setString(9, s.getContact());
+            ps.setString(10, s.getEmail());
+            ps.setString(11, s.getGradeLevel());
+            ps.setString(12, s.getStrand());
+            ps.setString(13, s.getEnrolleeType());
+            ps.setString(14, s.getSchoolYear());
+            ps.setInt(15, s.getStudentId());
             return ps.executeUpdate() > 0;
         } catch (SQLException ex) {
             ex.printStackTrace();

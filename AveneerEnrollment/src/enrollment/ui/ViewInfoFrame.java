@@ -5,6 +5,9 @@ import enrollment.model.Student;
 
 import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class ViewInfoFrame extends javax.swing.JFrame {
 
@@ -16,7 +19,16 @@ public class ViewInfoFrame extends javax.swing.JFrame {
         applyTheme();
         setSize(560, 540);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override public void windowClosing(WindowEvent e) { backToDashboard(); }
+        });
         loadInfo();
+    }
+
+    private void backToDashboard() {
+        dispose();
+        new StudentDashboard(loginStudent).setVisible(true);
     }
 
     @SuppressWarnings("unchecked")
@@ -54,34 +66,132 @@ public class ViewInfoFrame extends javax.swing.JFrame {
         setBackground(new java.awt.Color(255, 228, 235));
         getContentPane().setLayout(null);
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 26));
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(231, 84, 128));
         lblTitle.setText("My Enrollment Information");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 15, 520, 32);
 
-        lblSub.setFont(new java.awt.Font("Segoe UI", java.awt.Font.ITALIC, 12));
+        lblSub.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblSub.setForeground(new java.awt.Color(70, 30, 50));
         lblSub.setText("(Read-only. Contact admin for changes.)");
         getContentPane().add(lblSub);
         lblSub.setBounds(20, 50, 520, 20);
 
-        addRow(lblNameKey,    "Full Name:",     lblName,    85);
-        addRow(lblLrnKey,     "LRN:",           lblLrn,     120);
-        addRow(lblGenderKey,  "Gender:",        lblGender,  155);
-        addRow(lblBirthKey,   "Birthdate:",     lblBirth,   190);
-        addRow(lblAddressKey, "Address:",       lblAddress, 225);
-        addRow(lblContactKey, "Contact:",       lblContact, 260);
-        addRow(lblEmailKey,   "Email:",         lblEmail,   295);
-        addRow(lblGradeKey,   "Grade Level:",   lblGrade,   330);
-        addRow(lblStrandKey,  "Strand:",        lblStrand,  365);
-        addRow(lblTypeKey,    "Enrollee Type:", lblType,    400);
-        addRow(lblSYKey,      "School Year:",   lblSY,      435);
+        lblNameKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblNameKey.setText("Full Name:");
+        getContentPane().add(lblNameKey);
+        lblNameKey.setBounds(30, 85, 130, 24);
+
+        lblName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblName.setText("-");
+        getContentPane().add(lblName);
+        lblName.setBounds(170, 85, 360, 24);
+
+        lblLrnKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblLrnKey.setText("LRN:");
+        getContentPane().add(lblLrnKey);
+        lblLrnKey.setBounds(30, 120, 130, 24);
+
+        lblLrn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblLrn.setText("-");
+        getContentPane().add(lblLrn);
+        lblLrn.setBounds(170, 120, 360, 24);
+
+        lblGenderKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblGenderKey.setText("Gender:");
+        getContentPane().add(lblGenderKey);
+        lblGenderKey.setBounds(30, 155, 130, 24);
+
+        lblGender.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblGender.setText("-");
+        getContentPane().add(lblGender);
+        lblGender.setBounds(170, 155, 360, 24);
+
+        lblBirthKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblBirthKey.setText("Birthdate:");
+        getContentPane().add(lblBirthKey);
+        lblBirthKey.setBounds(30, 190, 130, 24);
+
+        lblBirth.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblBirth.setText("-");
+        getContentPane().add(lblBirth);
+        lblBirth.setBounds(170, 190, 360, 24);
+
+        lblAddressKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblAddressKey.setText("Address:");
+        getContentPane().add(lblAddressKey);
+        lblAddressKey.setBounds(30, 225, 130, 24);
+
+        lblAddress.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblAddress.setText("-");
+        getContentPane().add(lblAddress);
+        lblAddress.setBounds(170, 225, 360, 24);
+
+        lblContactKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblContactKey.setText("Contact:");
+        getContentPane().add(lblContactKey);
+        lblContactKey.setBounds(30, 260, 130, 24);
+
+        lblContact.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblContact.setText("-");
+        getContentPane().add(lblContact);
+        lblContact.setBounds(170, 260, 360, 24);
+
+        lblEmailKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblEmailKey.setText("Email:");
+        getContentPane().add(lblEmailKey);
+        lblEmailKey.setBounds(30, 295, 130, 24);
+
+        lblEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblEmail.setText("-");
+        getContentPane().add(lblEmail);
+        lblEmail.setBounds(170, 295, 360, 24);
+
+        lblGradeKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblGradeKey.setText("Grade Level:");
+        getContentPane().add(lblGradeKey);
+        lblGradeKey.setBounds(30, 330, 130, 24);
+
+        lblGrade.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblGrade.setText("-");
+        getContentPane().add(lblGrade);
+        lblGrade.setBounds(170, 330, 360, 24);
+
+        lblStrandKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblStrandKey.setText("Strand:");
+        getContentPane().add(lblStrandKey);
+        lblStrandKey.setBounds(30, 365, 130, 24);
+
+        lblStrand.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblStrand.setText("-");
+        getContentPane().add(lblStrand);
+        lblStrand.setBounds(170, 365, 360, 24);
+
+        lblTypeKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTypeKey.setText("Enrollee Type:");
+        getContentPane().add(lblTypeKey);
+        lblTypeKey.setBounds(30, 400, 130, 24);
+
+        lblType.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblType.setText("-");
+        getContentPane().add(lblType);
+        lblType.setBounds(170, 400, 360, 24);
+
+        lblSYKey.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSYKey.setText("School Year:");
+        getContentPane().add(lblSYKey);
+        lblSYKey.setBounds(30, 435, 130, 24);
+
+        lblSY.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblSY.setText("-");
+        getContentPane().add(lblSY);
+        lblSY.setBounds(170, 435, 360, 24);
 
         btnClose.setBackground(new java.awt.Color(255, 182, 193));
-        btnClose.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        btnClose.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnClose.setForeground(new java.awt.Color(70, 30, 50));
-        btnClose.setText("Close");
+        btnClose.setText("Back");
         btnClose.setFocusPainted(false);
         btnClose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -89,9 +199,9 @@ public class ViewInfoFrame extends javax.swing.JFrame {
             }
         });
         getContentPane().add(btnClose);
-        btnClose.setBounds(220, 475, 120, 32);
+        btnClose.setBounds(120, 480, 140, 32);
 
-        setSize(new java.awt.Dimension(560, 540));
+        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void addRow(javax.swing.JLabel keyLbl, String text,
@@ -108,7 +218,7 @@ public class ViewInfoFrame extends javax.swing.JFrame {
     }
 
     private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {
-        dispose();
+        backToDashboard();
     }
 
     private void applyTheme() {

@@ -21,21 +21,24 @@ public class AdminDashboard extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlHeader = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         lblHeaderTitle = new javax.swing.JLabel();
         lblHeaderUser = new javax.swing.JLabel();
-        pnlHeader = new javax.swing.JPanel();
         lblSection = new javax.swing.JLabel();
         btnEnrollment = new javax.swing.JButton();
         btnArchive = new javax.swing.JButton();
         btnSubjects = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
-        txtNote = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Aveneer SHS - Admin Dashboard");
         setBackground(new java.awt.Color(255, 228, 235));
         getContentPane().setLayout(null);
+
+        pnlHeader.setBackground(new java.awt.Color(255, 182, 193));
+        getContentPane().add(pnlHeader);
+        pnlHeader.setBounds(0, 0, 720, 90);
 
         lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogo.setText("LOGO");
@@ -53,10 +56,6 @@ public class AdminDashboard extends javax.swing.JFrame {
         lblHeaderUser.setText("Logged in:");
         getContentPane().add(lblHeaderUser);
         lblHeaderUser.setBounds(100, 48, 500, 22);
-
-        pnlHeader.setBackground(new java.awt.Color(255, 182, 193));
-        getContentPane().add(pnlHeader);
-        pnlHeader.setBounds(0, 0, 720, 90);
 
         lblSection.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblSection.setForeground(new java.awt.Color(231, 84, 128));
@@ -116,28 +115,22 @@ public class AdminDashboard extends javax.swing.JFrame {
         getContentPane().add(btnLogout);
         btnLogout.setBounds(360, 240, 300, 60);
 
-        txtNote.setBackground(new java.awt.Color(255, 240, 245));
-        txtNote.setEditable(false);
-        txtNote.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
-        txtNote.setLineWrap(true);
-        txtNote.setWrapStyleWord(true);
-        txtNote.setText("CRUD: Create / Read / Update / Archive(soft delete) student records.\nPermanent delete is allowed only from the Archive section.\nStudents cannot edit records - only Admin can.");
-        getContentPane().add(txtNote);
-        txtNote.setBounds(40, 330, 620, 100);
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnEnrollmentActionPerformed(java.awt.event.ActionEvent evt) {
-        new EnrollmentManagerFrame().setVisible(true);
+        dispose();
+        new EnrollmentManagerFrame(admin).setVisible(true);
     }
 
     private void btnArchiveActionPerformed(java.awt.event.ActionEvent evt) {
-        new ArchiveFrame().setVisible(true);
+        dispose();
+        new ArchiveFrame(admin).setVisible(true);
     }
 
     private void btnSubjectsActionPerformed(java.awt.event.ActionEvent evt) {
-        new SubjectsFrame(null).setVisible(true);
+        dispose();
+        new SubjectsFrame(admin).setVisible(true);
     }
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {
@@ -153,7 +146,6 @@ public class AdminDashboard extends javax.swing.JFrame {
             lblLogo.setText("");
         }
         lblHeaderUser.setText("Logged in: " + admin.getFullName());
-        txtNote.setBorder(BorderFactory.createLineBorder(Theme.PINK_PRIMARY, 1));
         btnEnrollment.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
         btnArchive.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
         btnSubjects.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
@@ -170,6 +162,5 @@ public class AdminDashboard extends javax.swing.JFrame {
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSection;
     private javax.swing.JPanel pnlHeader;
-    private javax.swing.JTextArea txtNote;
     // End of variables declaration//GEN-END:variables
 }

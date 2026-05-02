@@ -2,10 +2,15 @@ package enrollment.ui;
 
 import enrollment.dao.StudentDAO;
 import enrollment.dao.SubjectDAO;
+import enrollment.model.Admin;
 import enrollment.model.Student;
 import enrollment.model.Subject;
+import enrollment.model.User;
 
+import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 
 public class SubjectsFrame extends javax.swing.JFrame {
@@ -13,16 +18,33 @@ public class SubjectsFrame extends javax.swing.JFrame {
     private final SubjectDAO dao = new SubjectDAO();
     private DefaultTableModel model;
 
+    private final User parent;
     private final Student lockedStudent;
 
-    public SubjectsFrame(Student studentOrNull) {
-        this.lockedStudent = studentOrNull;
+    public SubjectsFrame(User parent) {
+        this.parent = parent;
+        this.lockedStudent = (parent instanceof Student) ? (Student) parent : null;
         initComponents();
         applyTheme();
-        setSize(820, 520);
+        setSize(820, 560);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override public void windowClosing(WindowEvent e) { backToDashboard(); }
+        });
         if (lockedStudent != null) loadForLockedStudent();
         else load();
+    }
+
+    private void backToDashboard() {
+        dispose();
+        if (parent instanceof Admin) {
+            new AdminDashboard((Admin) parent).setVisible(true);
+        } else if (parent instanceof Student) {
+            new StudentDashboard((Student) parent).setVisible(true);
+        } else {
+            new LoginFrame().setVisible(true);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -38,6 +60,7 @@ public class SubjectsFrame extends javax.swing.JFrame {
         cmbSem = new javax.swing.JComboBox<>();
         btnFilter = new javax.swing.JButton();
         btnReset = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
         scrollPane = new javax.swing.JScrollPane();
         tblSubjects = new javax.swing.JTable();
 
@@ -123,7 +146,20 @@ public class SubjectsFrame extends javax.swing.JFrame {
         getContentPane().add(scrollPane);
         scrollPane.setBounds(20, 100, 780, 360);
 
-        setSize(new java.awt.Dimension(820, 520));
+        btnBack.setBackground(new java.awt.Color(255, 182, 193));
+        btnBack.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        btnBack.setForeground(new java.awt.Color(70, 30, 50));
+        btnBack.setText("← Back");
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backToDashboard();
+            }
+        });
+        getContentPane().add(btnBack);
+        btnBack.setBounds(20, 475, 160, 36);
+
+        setSize(new java.awt.Dimension(820, 560));
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {
@@ -186,6 +222,7 @@ public class SubjectsFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnFilter;
     private javax.swing.JButton btnReset;
     private javax.swing.JComboBox<String> cmbGrade;

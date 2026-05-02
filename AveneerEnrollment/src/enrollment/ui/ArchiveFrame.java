@@ -1,23 +1,38 @@
 package enrollment.ui;
 
 import enrollment.dao.StudentDAO;
+import enrollment.model.Admin;
 import enrollment.model.Student;
 
 import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 
 public class ArchiveFrame extends javax.swing.JFrame {
 
     private final StudentDAO dao = new StudentDAO();
+    private final Admin admin;
     private DefaultTableModel model;
 
-    public ArchiveFrame() {
+    public ArchiveFrame(Admin admin) {
+        this.admin = admin;
         initComponents();
         applyTheme();
         setSize(920, 500);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override public void windowClosing(WindowEvent e) { backToDashboard(); }
+        });
         load();
+    }
+
+    private void backToDashboard() {
+        dispose();
+        new AdminDashboard(admin).setVisible(true);
     }
 
     @SuppressWarnings("unchecked")
@@ -31,6 +46,7 @@ public class ArchiveFrame extends javax.swing.JFrame {
         btnRestore = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Aveneer SHS - Archive (Soft-deleted)");
@@ -109,6 +125,19 @@ public class ArchiveFrame extends javax.swing.JFrame {
         getContentPane().add(btnRefresh);
         btnRefresh.setBounds(680, 420, 200, 40);
 
+        btnBack.setBackground(new java.awt.Color(255, 182, 193));
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(70, 30, 50));
+        btnBack.setText("← Back");
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backToDashboard();
+            }
+        });
+        getContentPane().add(btnBack);
+        btnBack.setBounds(470, 420, 200, 40);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -161,6 +190,7 @@ public class ArchiveFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnRestore;

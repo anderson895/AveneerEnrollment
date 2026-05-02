@@ -21,10 +21,10 @@ public class StudentDashboard extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlHeader = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         lblHeaderTitle = new javax.swing.JLabel();
         lblHeaderUser = new javax.swing.JLabel();
-        pnlHeader = new javax.swing.JPanel();
         lblSection = new javax.swing.JLabel();
         btnView = new javax.swing.JButton();
         btnSubjects = new javax.swing.JButton();
@@ -35,6 +35,10 @@ public class StudentDashboard extends javax.swing.JFrame {
         setTitle("Aveneer SHS - Student Dashboard");
         setBackground(new java.awt.Color(255, 228, 235));
         getContentPane().setLayout(null);
+
+        pnlHeader.setBackground(new java.awt.Color(255, 182, 193));
+        getContentPane().add(pnlHeader);
+        pnlHeader.setBounds(0, 0, 700, 90);
 
         lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogo.setText("LOGO");
@@ -52,10 +56,6 @@ public class StudentDashboard extends javax.swing.JFrame {
         lblHeaderUser.setText("Welcome");
         getContentPane().add(lblHeaderUser);
         lblHeaderUser.setBounds(100, 48, 580, 22);
-
-        pnlHeader.setBackground(new java.awt.Color(255, 182, 193));
-        getContentPane().add(pnlHeader);
-        pnlHeader.setBounds(0, 0, 700, 90);
 
         lblSection.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblSection.setForeground(new java.awt.Color(231, 84, 128));
@@ -115,10 +115,12 @@ public class StudentDashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnViewActionPerformed(java.awt.event.ActionEvent evt) {
+        dispose();
         new ViewInfoFrame(student).setVisible(true);
     }
 
     private void btnSubjectsActionPerformed(java.awt.event.ActionEvent evt) {
+        dispose();
         new SubjectsFrame(student).setVisible(true);
     }
 

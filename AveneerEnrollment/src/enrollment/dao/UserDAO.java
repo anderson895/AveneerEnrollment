@@ -6,6 +6,8 @@ import enrollment.model.Student;
 import enrollment.model.User;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Data-access object for the users table. */
 public class UserDAO {
@@ -55,6 +57,41 @@ public class UserDAO {
             ex.printStackTrace();
         }
         return -1;
+    }
+
+    /** Simple row holder used by the admin "link account" dropdown. */
+    public static class UserRow {
+        public final int userId;
+        public final String username;
+        public final String fullName;
+        public UserRow(int userId, String username, String fullName) {
+            this.userId = userId;
+            this.username = username;
+            this.fullName = fullName;
+        }
+        @Override public String toString() {
+            return username + "  -  " + fullName;
+        }
+    }
+
+    /** Returns all users with role STUDENT, for linking to a student record. */
+    public List<UserRow> listStudentUsers() {
+        List<UserRow> list = new ArrayList<>();
+        String sql = "SELECT user_id, username, full_name FROM users "
+                   + "WHERE role = 'STUDENT' ORDER BY username";
+        try (Connection c = DBConnection.get();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(new UserRow(
+                        rs.getInt("user_id"),
+                        rs.getString("username"),
+                        rs.getString("full_name")));
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return list;
     }
 
     public boolean usernameExists(String username) {

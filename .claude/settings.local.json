@@ -4,7 +4,11 @@
       "Bash(ant -q compile)",
       "Bash(ant compile *)",
       "PowerShell(javac *)",
-      "PowerShell(Get-ChildItem *)"
+      "PowerShell(Get-ChildItem *)",
+      "Bash(git *)",
+      "Bash(javac -version)",
+      "Bash(javac -d /tmp/aveneer-test -cp \"src\" -sourcepath src src/enrollment/ui/AdminDashboard.java src/enrollment/ui/StudentDashboard.java src/enrollment/ui/EnrollmentManagerFrame.java)",
+      "Bash(javac -d /tmp/aveneer-test -cp \"src\" -sourcepath src src/enrollment/ui/EnrollmentManagerFrame.java)"
     ]
   }
 }

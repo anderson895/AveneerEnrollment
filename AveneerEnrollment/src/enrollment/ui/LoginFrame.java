@@ -47,7 +47,7 @@ public class LoginFrame extends javax.swing.JFrame {
         lblTitle.setFont(lblTitle.getFont().deriveFont(lblTitle.getFont().getStyle() | java.awt.Font.BOLD, lblTitle.getFont().getSize()+12));
         lblTitle.setForeground(new java.awt.Color(231, 84, 128));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("Aveneer Senior High Schoolssss");
+        lblTitle.setText("Aveneer Senior High School");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 140, 480, 32);
 

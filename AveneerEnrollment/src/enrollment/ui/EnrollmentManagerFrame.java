@@ -1,27 +1,45 @@
 package enrollment.ui;
 
 import enrollment.dao.StudentDAO;
+import enrollment.dao.UserDAO;
+import enrollment.dao.UserDAO.UserRow;
+import enrollment.model.Admin;
 import enrollment.model.Student;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 
 public class EnrollmentManagerFrame extends javax.swing.JFrame {
 
     private final StudentDAO dao = new StudentDAO();
+    private final UserDAO userDao = new UserDAO();
+    private final Admin admin;
     private DefaultTableModel model;
     private int selectedId = -1;
 
-    public EnrollmentManagerFrame() {
+    /** Sentinel item shown at the top of cmbAccount meaning "no linked user". */
+    private static final UserRow NO_ACCOUNT = new UserRow(0, "(none)", "no linked account");
+
+    public EnrollmentManagerFrame(Admin admin) {
+        this.admin = admin;
         initComponents();
         applyTheme();
         wireSelection();
-        setSize(1080, 630);
+        loadAccounts();
+        setSize(1080, 660);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override public void windowClosing(WindowEvent e) { backToDashboard(); }
+        });
         loadTable();
     }
 
@@ -30,6 +48,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         lblTitle = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
         scrollPane = new javax.swing.JScrollPane();
         tblStudents = new javax.swing.JTable();
         pnlForm = new javax.swing.JPanel();
@@ -43,6 +62,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         txtLast = new javax.swing.JTextField();
         lblBirth = new javax.swing.JLabel();
         txtBirth = new javax.swing.JTextField();
+        btnPickDate = new javax.swing.JButton();
         lblGenderKey = new javax.swing.JLabel();
         cmbGender = new javax.swing.JComboBox<>();
         lblAddress = new javax.swing.JLabel();
@@ -59,6 +79,8 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         cmbType = new javax.swing.JComboBox<>();
         lblSY = new javax.swing.JLabel();
         txtSchoolYear = new javax.swing.JTextField();
+        lblAccountKey = new javax.swing.JLabel();
+        cmbAccount = new javax.swing.JComboBox<>();
         lblHint = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
@@ -79,6 +101,19 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblTitle.setText("Enrollment Records (CRUD)");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 10, 600, 32);
+
+        btnBack.setBackground(new java.awt.Color(255, 182, 193));
+        btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(70, 30, 50));
+        btnBack.setText("← Back");
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnBack);
+        btnBack.setBounds(900, 12, 160, 32);
 
         tblStudents.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tblStudents.setModel(new javax.swing.table.DefaultTableModel(
@@ -143,9 +178,21 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         pnlForm.add(lblBirth);
         lblBirth.setBounds(335, 60, 90, 24);
 
-        txtBirth.setToolTipText("yyyy-MM-dd");
+        txtBirth.setToolTipText("yyyy-MM-dd (or click the calendar button)");
         pnlForm.add(txtBirth);
-        txtBirth.setBounds(425, 60, 150, 28);
+        txtBirth.setBounds(425, 60, 115, 28);
+
+        btnPickDate.setText("...");
+        btnPickDate.setToolTipText("Pick a date");
+        btnPickDate.setFocusPainted(false);
+        btnPickDate.setMargin(new java.awt.Insets(0, 4, 0, 4));
+        btnPickDate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPickDateActionPerformed(evt);
+            }
+        });
+        pnlForm.add(btnPickDate);
+        btnPickDate.setBounds(540, 60, 35, 28);
 
         lblGenderKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblGenderKey.setText("Gender:");
@@ -215,14 +262,22 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         pnlForm.add(txtSchoolYear);
         txtSchoolYear.setBounds(660, 180, 75, 28);
 
+        lblAccountKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblAccountKey.setText("Account:");
+        pnlForm.add(lblAccountKey);
+        lblAccountKey.setBounds(15, 220, 100, 24);
+
+        pnlForm.add(cmbAccount);
+        cmbAccount.setBounds(115, 220, 460, 28);
+
         lblHint.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
         lblHint.setForeground(new java.awt.Color(70, 30, 50));
-        lblHint.setText("<html><i>Tip: Birthdate format yyyy-MM-dd. Click a row in the table above to fill the form for editing.</i></html>");
+        lblHint.setText("<html><i>Tip: Click a row in the table to load the full record. Pick an Account to link a student login - leave blank to keep unlinked.</i></html>");
         pnlForm.add(lblHint);
-        lblHint.setBounds(15, 225, 720, 40);
+        lblHint.setBounds(15, 255, 720, 40);
 
         getContentPane().add(pnlForm);
-        pnlForm.setBounds(20, 290, 750, 290);
+        pnlForm.setBounds(20, 290, 750, 310);
 
         txtSearch.setToolTipText("Search LRN / Name / Strand");
         getContentPane().add(txtSearch);
@@ -372,7 +427,31 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
 
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {
         txtSearch.setText("");
+        loadAccounts();
         loadTable();
+    }
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {
+        backToDashboard();
+    }
+
+    private void btnPickDateActionPerformed(java.awt.event.ActionEvent evt) {
+        String picked = DatePicker.pickDate(this, txtBirth.getText());
+        if (picked != null) {
+            txtBirth.setText(picked);
+        }
+    }
+
+    private void backToDashboard() {
+        dispose();
+        new AdminDashboard(admin).setVisible(true);
+    }
+
+    private void loadAccounts() {
+        DefaultComboBoxModel<UserRow> m = new DefaultComboBoxModel<>();
+        m.addElement(NO_ACCOUNT);
+        for (UserRow u : userDao.listStudentUsers()) m.addElement(u);
+        cmbAccount.setModel(m);
     }
 
     private void applyTheme() {
@@ -435,29 +514,49 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     }
 
     private void fillFromTable(int row) {
-        selectedId = (Integer) model.getValueAt(row, 0);
-        Object lrn = model.getValueAt(row, 1);
-        Object grade = model.getValueAt(row, 4);
-        Object strand = model.getValueAt(row, 5);
-        Object type = model.getValueAt(row, 6);
-        Object sy = model.getValueAt(row, 7);
-        Object gender = model.getValueAt(row, 3);
-        String full = String.valueOf(model.getValueAt(row, 2));
-        String[] parts = full.split(" ", 3);
-
-        txtLrn.setText(lrn == null ? "" : lrn.toString());
-        txtFirst.setText(parts.length > 0 ? parts[0] : "");
-        txtMiddle.setText(parts.length > 2 ? parts[1] : "");
-        txtLast.setText(parts.length > 1 ? parts[parts.length - 1] : "");
-        if (gender != null) cmbGender.setSelectedItem(gender.toString());
-        if (grade != null) cmbGrade.setSelectedItem(grade.toString());
-        if (strand != null) cmbStrand.setSelectedItem(strand.toString());
-        if (type != null) cmbType.setSelectedItem(type.toString());
-        txtSchoolYear.setText(sy == null ? "" : sy.toString());
+        int id = (Integer) model.getValueAt(row, 0);
+        Student s = dao.findById(id);
+        if (s == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Could not load this record from the database.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        selectedId = s.getStudentId();
+        txtLrn.setText(safe(s.getLrn()));
+        txtFirst.setText(safe(s.getFirstName()));
+        txtMiddle.setText(safe(s.getMiddleName()));
+        txtLast.setText(safe(s.getLastName()));
+        txtBirth.setText(safe(s.getBirthdate()));
+        txtAddress.setText(safe(s.getAddress()));
+        txtContact.setText(safe(s.getContact()));
+        txtEmail.setText(safe(s.getEmail()));
+        txtSchoolYear.setText(safe(s.getSchoolYear()));
+        cmbGender.setSelectedItem(s.getGender() == null ? "" : s.getGender());
+        cmbGrade.setSelectedItem(s.getGradeLevel() == null ? "" : s.getGradeLevel());
+        cmbStrand.setSelectedItem(s.getStrand() == null ? "" : s.getStrand());
+        cmbType.setSelectedItem(s.getEnrolleeType() == null ? "" : s.getEnrolleeType());
+        selectAccount(s.getUserId());
     }
+
+    private void selectAccount(int userId) {
+        DefaultComboBoxModel<UserRow> m =
+                (DefaultComboBoxModel<UserRow>) cmbAccount.getModel();
+        for (int i = 0; i < m.getSize(); i++) {
+            if (m.getElementAt(i).userId == userId) {
+                cmbAccount.setSelectedIndex(i);
+                return;
+            }
+        }
+        if (m.getSize() > 0) cmbAccount.setSelectedIndex(0); // (none)
+    }
+
+    private static String safe(String v) { return v == null ? "" : v; }
 
     private Student readForm() {
         Student s = new Student();
+        UserRow acc = (UserRow) cmbAccount.getSelectedItem();
+        s.setUserId(acc == null ? 0 : acc.userId);
         s.setLrn(txtLrn.getText().trim());
         s.setFirstName(txtFirst.getText().trim());
         s.setLastName(txtLast.getText().trim());
@@ -484,20 +583,25 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         cmbGrade.setSelectedIndex(0);
         cmbStrand.setSelectedIndex(0);
         cmbType.setSelectedIndex(0);
+        if (cmbAccount.getItemCount() > 0) cmbAccount.setSelectedIndex(0);
         tblStudents.clearSelection();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnArchive;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnNew;
+    private javax.swing.JButton btnPickDate;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<UserRow> cmbAccount;
     private javax.swing.JComboBox<String> cmbGender;
     private javax.swing.JComboBox<String> cmbGrade;
     private javax.swing.JComboBox<String> cmbStrand;
     private javax.swing.JComboBox<String> cmbType;
+    private javax.swing.JLabel lblAccountKey;
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblBirth;
     private javax.swing.JLabel lblContact;

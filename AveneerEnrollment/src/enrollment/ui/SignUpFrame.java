@@ -78,8 +78,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         getContentPane().add(lblRole);
         lblRole.setBounds(80, 260, 130, 24);
 
-        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "STUDENT" }));
-        cmbRole.setEnabled(false);
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "STUDENT", "ADMIN" }));
         getContentPane().add(cmbRole);
         cmbRole.setBounds(190, 260, 230, 28);
 
@@ -111,7 +110,8 @@ public class SignUpFrame extends javax.swing.JFrame {
         String user = txtUsername.getText().trim();
         String pass = new String(txtPassword.getPassword());
         String conf = new String(txtConfirm.getPassword());
-        String role = "STUDENT";
+        String role = (String) cmbRole.getSelectedItem();
+        if (role == null || role.isEmpty()) role = "STUDENT";
 
         if (full.isEmpty() || user.isEmpty() || pass.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all fields.",
