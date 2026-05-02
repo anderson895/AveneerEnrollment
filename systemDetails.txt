@@ -1,0 +1,333 @@
+System details:
+
+Title: Aveneer Senior High School - Enrollment System 
+
+
+using netbeans Jframe/jform
+
+logo = C:\Users\Desktop\Downloads\projects\ShamilleElviñaAmongan\logo.jpg
+
+Enrollment System
+●Grade 11 & 12 Students
+● New Enrollee, Continuing, Transferee
+
+Strand: ABM, HUMSS, ICT, STEM
+● Hindi available si GAS
+
+Java language
+Using of OOP concepts:
+1. Abstraction
+2. Encapsulation
+3. Inheritance
+4. Polymorphism
+
+Database: MySQL and PhPMyAdmin 
+
+
+Color: pink (preferably light pink)
+
+● May DataBase 
+● Admin and Student side
+● Si admin lang yung makakapag edit ng infos ni students
+● Dapat present si CRUD
+● Maglalagay ng archive section para hindi basta delete si admin ng infos
+● Need may delete section pero hindi dapat sa records ng student (hindi po namin alam saan ilalagay si delete pero need po kasi siya for CRUD huhu)
+● Pwedeng ma-view ni student yung info niya 
+● May log in and sign up feature for both admin and students
+
+
+here po yung subjects for g11 and g12
+
+🟢STEM
+
+🟡ABM
+
+🟣HUMSS
+
+🔴ICT
+
+
+🟢
+
+MAJOR SUBJECTS:
+
+G11 STEM
+
+
+1st sem
+
+● Pre-calculus
+
+
+2nd sem
+
+● Basic Calculus
+
+
+MAJOR SUBJECTS:
+
+G12 STEM
+
+
+1st sem
+
+● General Physics
+
+
+2nd sem
+
+● General Biology
+
+
+MINOR SUBS:
+
+G11 STEM
+
+
+1st sem
+
+● General Mathematics
+
+● Understanding Culture, Society, and Politics (UCSP)
+
+
+2nd sem
+
+● Statistics and Probability
+
+● Personal Development
+
+
+MINOR SUBS:
+
+G12 STEM
+
+1st sem
+
+● Oral Communication
+
+● Earth Science
+
+
+2nd sem
+
+● Empowerment Technologies
+
+● Entrepreneurship
+
+
+🟡
+
+MAJOR SUBJECTS:
+
+G11 ABM
+
+
+1st sem
+
+● Fundamentals of Accountancy, Business, and Management 1 (FABM 1)
+
+
+2nd sem
+
+● Business Mathematics
+
+
+MAJOR SUBJECTS:
+
+G12 ABM
+
+
+1st sem
+
+● Fundamentals of Accountancy, Business, and Management 2 (FABM 2)
+
+
+2nd sem
+
+● Organization and Management
+
+
+MINOR SUBS:
+
+G11 ABM
+
+
+1st sem
+
+● General Mathematics
+
+● Understanding Culture, Society, and Politics (UCSP)
+
+
+2nd sem
+
+● Statistics and Probability
+
+● Personal Development
+
+
+MINOR SUBS:
+
+G12 ABM
+
+
+1st sem
+
+● Oral Communication
+
+● Earth and Life Science
+
+
+2nd sem
+
+● Empowerment Technologies
+
+● Entrepreneurship
+
+
+
+
+
+
+
+🟣
+
+MAJOR SUBJECTS:
+
+G11 HUMSS
+
+
+1st sem
+
+● Philippine Politics and Governance (PPG)
+
+
+2nd sem
+
+● Discipline and Ideas in the Social Sciences (DISS)
+
+
+MAJOR SUBJECTS:
+
+G12 HUMSS
+
+
+1st sem
+
+● Community Engagement, Solidarity, and Citizenship (CESC)
+
+
+2nd sem
+
+● Trends, Networks, and Critical Thinking in the 21st Century Culture (TRENDS)
+
+
+MINOR SUBS:
+
+G11 HUMSS
+
+
+1st sem
+
+● General Mathematics
+
+● Understanding Culture, Society, and Politics (UCSP)
+
+
+2nd sem
+
+● Statistics and Probability
+
+● Personal Development
+
+
+MINOR SUBS:
+
+G12 HUMSS
+
+
+1st sem
+
+● Oral Communication
+
+● Earth Science
+
+
+2nd sem
+
+● Empowerment Techologies
+
+● Entrepreneurship
+
+
+🔴
+
+MAJOR SUBJECTS:  
+
+G11 ICT
+
+
+1st sem  
+
+● Computer Programming  
+
+
+2nd sem  
+
+● Data Structures  
+
+
+MAJOR SUBJECTS:
+
+G12 ICT
+
+
+1st sem  
+
+● Web Development  
+
+
+2nd sem  
+
+● Capstone Project / Work Immersion  
+
+
+MINOR SUBS:  
+
+G11 ICT
+
+ 
+
+1st sem  
+
+● General Mathematics  
+
+● UCSP (Understanding Culture, Society, and Politics)  
+
+
+2nd sem  
+
+● Statistics and Probability  
+
+● Personal Development  
+
+
+MINOR SUBS:
+
+G12 ICT
+
+
+1st sem  
+
+● Oral Communication  
+
+● Earth Science  
+
+
+2nd sem  
+
+● Empowerment Technologies
+
+● Entrepreneurship
+
