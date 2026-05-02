@@ -19,6 +19,7 @@ public class SubjectsFrame extends javax.swing.JFrame {
         this.lockedStudent = studentOrNull;
         initComponents();
         applyTheme();
+        setSize(820, 520);
         setLocationRelativeTo(null);
         if (lockedStudent != null) loadForLockedStudent();
         else load();

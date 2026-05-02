@@ -10,6 +10,7 @@ public class SignUpFrame extends javax.swing.JFrame {
     public SignUpFrame() {
         initComponents();
         applyTheme();
+        setSize(500, 460);
         setLocationRelativeTo(null);
     }
 
@@ -40,7 +41,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         lblTitle.setFont(lblTitle.getFont().deriveFont(lblTitle.getFont().getStyle() | java.awt.Font.BOLD, lblTitle.getFont().getSize()+12));
         lblTitle.setForeground(new java.awt.Color(231, 84, 128));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("Create New Account");
+        lblTitle.setText("Registration");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 20, 460, 32);
 

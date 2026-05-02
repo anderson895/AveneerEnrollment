@@ -20,6 +20,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         initComponents();
         applyTheme();
         wireSelection();
+        setSize(1080, 630);
         setLocationRelativeTo(null);
         loadTable();
     }

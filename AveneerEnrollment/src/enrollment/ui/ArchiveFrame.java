@@ -15,6 +15,7 @@ public class ArchiveFrame extends javax.swing.JFrame {
     public ArchiveFrame() {
         initComponents();
         applyTheme();
+        setSize(920, 500);
         setLocationRelativeTo(null);
         load();
     }

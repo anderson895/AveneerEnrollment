@@ -13,6 +13,7 @@ public class LoginFrame extends javax.swing.JFrame {
     public LoginFrame() {
         initComponents();
         applyTheme();
+        setSize(520, 540);
         setLocationRelativeTo(null);
     }
 
@@ -46,7 +47,7 @@ public class LoginFrame extends javax.swing.JFrame {
         lblTitle.setFont(lblTitle.getFont().deriveFont(lblTitle.getFont().getStyle() | java.awt.Font.BOLD, lblTitle.getFont().getSize()+12));
         lblTitle.setForeground(new java.awt.Color(231, 84, 128));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("Aveneer Senior High School");
+        lblTitle.setText("Aveneer Senior High Schoolssss");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 140, 480, 32);
 
@@ -103,9 +104,6 @@ public class LoginFrame extends javax.swing.JFrame {
         lblFooter.setText("(c) 2026 Aveneer SHS");
         getContentPane().add(lblFooter);
         lblFooter.setBounds(20, 460, 480, 18);
-
-        setSize(new java.awt.Dimension(520, 540));
-        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {

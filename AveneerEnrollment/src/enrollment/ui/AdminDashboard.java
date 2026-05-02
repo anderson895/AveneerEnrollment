@@ -13,6 +13,7 @@ public class AdminDashboard extends javax.swing.JFrame {
         this.admin = admin;
         initComponents();
         applyTheme();
+        setSize(740, 480);
         setLocationRelativeTo(null);
     }
 

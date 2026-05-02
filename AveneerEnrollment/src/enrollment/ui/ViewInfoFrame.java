@@ -14,6 +14,7 @@ public class ViewInfoFrame extends javax.swing.JFrame {
         this.loginStudent = loginStudent;
         initComponents();
         applyTheme();
+        setSize(560, 540);
         setLocationRelativeTo(null);
         loadInfo();
     }

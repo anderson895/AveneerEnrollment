@@ -13,6 +13,7 @@ public class StudentDashboard extends javax.swing.JFrame {
         this.student = student;
         initComponents();
         applyTheme();
+        setSize(720, 460);
         setLocationRelativeTo(null);
     }
 
