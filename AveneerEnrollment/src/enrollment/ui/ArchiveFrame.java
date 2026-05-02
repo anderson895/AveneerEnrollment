@@ -24,6 +24,7 @@ public class ArchiveFrame extends javax.swing.JFrame {
         initComponents();
         installTable();
         applyTheme();
+        btnBack.addActionListener(e -> backToDashboard());
         setSize(920, 500);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -113,11 +114,21 @@ public class ArchiveFrame extends javax.swing.JFrame {
         btnBack.setForeground(new java.awt.Color(70, 30, 50));
         btnBack.setText("Back");
         btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
         getContentPane().add(btnBack);
         btnBack.setBounds(470, 420, 200, 40);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        backToDashboard();
+    }//GEN-LAST:event_btnBackActionPerformed
 
     private void installTable() {
         tblArchive = new javax.swing.JTable();

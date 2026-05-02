@@ -8,8 +8,12 @@ public class SignUpFrame extends javax.swing.JFrame {
 
     public SignUpFrame() {
         initComponents();
+        // Hide role selector — Sign Up is for Students only; Admin accounts are created manually
+        lblRole.setVisible(false);
+        cmbRole.setVisible(false);
+        cmbRole.setSelectedItem("STUDENT");
         applyTheme();
-        setSize(500, 460);
+        setSize(500, 420);
         setLocationRelativeTo(null);
     }
 
@@ -109,8 +113,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         String user = txtUsername.getText().trim();
         String pass = new String(txtPassword.getPassword());
         String conf = new String(txtConfirm.getPassword());
-        String role = (String) cmbRole.getSelectedItem();
-        if (role == null || role.isEmpty()) role = "STUDENT";
+        String role = "STUDENT"; // Sign Up is for students only
 
         if (full.isEmpty() || user.isEmpty() || pass.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all fields.",
