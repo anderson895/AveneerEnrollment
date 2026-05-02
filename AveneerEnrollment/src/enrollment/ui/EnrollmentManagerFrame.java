@@ -6,7 +6,6 @@ import enrollment.dao.UserDAO.UserRow;
 import enrollment.model.Admin;
 import enrollment.model.Student;
 
-import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
@@ -80,7 +79,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblSY = new javax.swing.JLabel();
         txtSchoolYear = new javax.swing.JTextField();
         lblAccountKey = new javax.swing.JLabel();
-        cmbAccount = new javax.swing.JComboBox<>();
+        cmbAccount = new javax.swing.JComboBox();
         lblHint = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
@@ -105,7 +104,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         btnBack.setBackground(new java.awt.Color(255, 182, 193));
         btnBack.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBack.setForeground(new java.awt.Color(70, 30, 50));
-        btnBack.setText("← Back");
+        btnBack.setText("Back");
         btnBack.setFocusPainted(false);
         btnBack.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -127,6 +126,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, false, false
             };
+
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
@@ -145,7 +145,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblLrn.setText("LRN:");
         pnlForm.add(lblLrn);
         lblLrn.setBounds(15, 20, 100, 24);
-
         pnlForm.add(txtLrn);
         txtLrn.setBounds(115, 20, 200, 28);
 
@@ -153,7 +152,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblFirst.setText("First Name:");
         pnlForm.add(lblFirst);
         lblFirst.setBounds(335, 20, 90, 24);
-
         pnlForm.add(txtFirst);
         txtFirst.setBounds(425, 20, 150, 28);
 
@@ -161,7 +159,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblMiddle.setText("Middle:");
         pnlForm.add(lblMiddle);
         lblMiddle.setBounds(590, 20, 55, 24);
-
         pnlForm.add(txtMiddle);
         txtMiddle.setBounds(645, 20, 90, 28);
 
@@ -169,7 +166,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblLast.setText("Last Name:");
         pnlForm.add(lblLast);
         lblLast.setBounds(15, 60, 100, 24);
-
         pnlForm.add(txtLast);
         txtLast.setBounds(115, 60, 200, 28);
 
@@ -207,7 +203,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblAddress.setText("Address:");
         pnlForm.add(lblAddress);
         lblAddress.setBounds(15, 100, 100, 24);
-
         pnlForm.add(txtAddress);
         txtAddress.setBounds(115, 100, 460, 28);
 
@@ -215,7 +210,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblContact.setText("Contact:");
         pnlForm.add(lblContact);
         lblContact.setBounds(590, 100, 55, 24);
-
         pnlForm.add(txtContact);
         txtContact.setBounds(645, 100, 90, 28);
 
@@ -223,7 +217,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblEmail.setText("Email:");
         pnlForm.add(lblEmail);
         lblEmail.setBounds(15, 140, 100, 24);
-
         pnlForm.add(txtEmail);
         txtEmail.setBounds(115, 140, 460, 28);
 
@@ -258,7 +251,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblSY.setText("School Year:");
         pnlForm.add(lblSY);
         lblSY.setBounds(580, 180, 80, 24);
-
         pnlForm.add(txtSchoolYear);
         txtSchoolYear.setBounds(660, 180, 75, 28);
 
@@ -266,7 +258,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblAccountKey.setText("Account:");
         pnlForm.add(lblAccountKey);
         lblAccountKey.setBounds(15, 220, 100, 24);
-
         pnlForm.add(cmbAccount);
         cmbAccount.setBounds(115, 220, 460, 28);
 
@@ -459,8 +450,6 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         tblStudents.getTableHeader().setBackground(Theme.PINK_PRIMARY);
         tblStudents.getTableHeader().setFont(Theme.BTN);
         model = (DefaultTableModel) tblStudents.getModel();
-        pnlForm.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(Theme.PINK_DARK), "Student Form"));
     }
 
     private void wireSelection() {
@@ -596,7 +585,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JComboBox<UserRow> cmbAccount;
+    private javax.swing.JComboBox cmbAccount;
     private javax.swing.JComboBox<String> cmbGender;
     private javax.swing.JComboBox<String> cmbGrade;
     private javax.swing.JComboBox<String> cmbStrand;

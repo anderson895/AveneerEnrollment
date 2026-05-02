@@ -3,7 +3,6 @@ package enrollment.ui;
 import enrollment.dao.StudentDAO;
 import enrollment.model.Student;
 
-import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 import java.awt.event.WindowAdapter;
@@ -223,7 +222,6 @@ public class ViewInfoFrame extends javax.swing.JFrame {
 
     private void applyTheme() {
         getContentPane().setBackground(Theme.BG_LIGHT);
-        btnClose.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
     }
 
     private void loadInfo() {

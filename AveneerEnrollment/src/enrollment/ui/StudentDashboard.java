@@ -2,7 +2,6 @@ package enrollment.ui;
 
 import enrollment.model.Student;
 
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 
 public class StudentDashboard extends javax.swing.JFrame {
@@ -137,10 +136,6 @@ public class StudentDashboard extends javax.swing.JFrame {
             lblLogo.setText("");
         }
         lblHeaderUser.setText(student.welcomeMessage());
-        txtNote.setBorder(BorderFactory.createLineBorder(Theme.PINK_PRIMARY, 1));
-        btnView.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnSubjects.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnLogout.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

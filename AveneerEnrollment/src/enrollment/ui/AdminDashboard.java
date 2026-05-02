@@ -2,7 +2,6 @@ package enrollment.ui;
 
 import enrollment.model.Admin;
 
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 
 public class AdminDashboard extends javax.swing.JFrame {
@@ -146,10 +145,6 @@ public class AdminDashboard extends javax.swing.JFrame {
             lblLogo.setText("");
         }
         lblHeaderUser.setText("Logged in: " + admin.getFullName());
-        btnEnrollment.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnArchive.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnSubjects.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnLogout.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

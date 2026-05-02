@@ -2,7 +2,6 @@ package enrollment.ui;
 
 import enrollment.dao.UserDAO;
 
-import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 
 public class SignUpFrame extends javax.swing.JFrame {
@@ -158,8 +157,6 @@ public class SignUpFrame extends javax.swing.JFrame {
 
     private void applyTheme() {
         getContentPane().setBackground(Theme.BG_LIGHT);
-        btnRegister.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
-        btnCancel.setBorder(BorderFactory.createLineBorder(Theme.PINK_DARK, 1));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
