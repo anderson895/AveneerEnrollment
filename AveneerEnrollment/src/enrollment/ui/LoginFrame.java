@@ -142,6 +142,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }
 
     private void btnSignupActionPerformed(java.awt.event.ActionEvent evt) {
+        dispose();
         new SignUpFrame().setVisible(true);
     }
 

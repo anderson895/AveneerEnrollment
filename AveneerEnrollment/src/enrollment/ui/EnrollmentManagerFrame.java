@@ -18,84 +18,10 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
 
     public EnrollmentManagerFrame() {
         initComponents();
-        buildTable();
-        buildFormPanel();
         applyTheme();
         wireSelection();
         setLocationRelativeTo(null);
         loadTable();
-    }
-
-    private void buildTable() {
-        tblStudents = new javax.swing.JTable();
-        tblStudents.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
-        tblStudents.setModel(new javax.swing.table.DefaultTableModel(
-                new Object[][]{},
-                new String[]{"ID", "LRN", "Full Name", "Gender", "Grade", "Strand", "Type", "School Year"}
-        ) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-        });
-        tblStudents.setRowHeight(24);
-        tblStudents.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        scrollPane.setViewportView(tblStudents);
-    }
-
-    private void buildFormPanel() {
-        pnlForm.setLayout(null);
-
-        txtLrn = new javax.swing.JTextField();
-        txtFirst = new javax.swing.JTextField();
-        txtMiddle = new javax.swing.JTextField();
-        txtLast = new javax.swing.JTextField();
-        txtBirth = new javax.swing.JTextField();
-        txtBirth.setToolTipText("yyyy-MM-dd");
-        txtAddress = new javax.swing.JTextField();
-        txtContact = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
-        txtSchoolYear = new javax.swing.JTextField();
-
-        cmbGender = new javax.swing.JComboBox<>(new String[]{"", "Male", "Female"});
-        cmbGrade = new javax.swing.JComboBox<>(new String[]{"", "11", "12"});
-        cmbStrand = new javax.swing.JComboBox<>(new String[]{"", "STEM", "ABM", "HUMSS", "ICT"});
-        cmbType = new javax.swing.JComboBox<>(new String[]{"", "New", "Old", "Transferee"});
-
-        addField("LRN:",         15,  20, txtLrn,        120, 200);
-        addField("First Name:",  340, 20, txtFirst,      440, 140);
-        addField("Middle:",      590, 20, txtMiddle,     655,  80);
-
-        addField("Last Name:",   15,  55, txtLast,       120, 200);
-        addField("Birthdate:",   340, 55, txtBirth,      440, 140);
-        addCombo("Gender:",      590, 55, cmbGender,     650,  85);
-
-        addField("Address:",     15,  90, txtAddress,    120, 460);
-        addField("Contact:",     590, 90, txtContact,    655,  80);
-
-        addField("Email:",       15, 125, txtEmail,      120, 460);
-
-        addCombo("Grade:",       15, 160, cmbGrade,      120,  80);
-        addCombo("Strand:",     220, 160, cmbStrand,     280, 110);
-        addCombo("Type:",       410, 160, cmbType,       460, 130);
-        addField("School Year:",605, 160, txtSchoolYear, 685,  50);
-    }
-
-    private void addField(String text, int lblX, int y,
-                          javax.swing.JTextField field, int fieldX, int fieldW) {
-        javax.swing.JLabel lbl = new javax.swing.JLabel(text);
-        lbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
-        lbl.setBounds(lblX, y, fieldX - lblX - 2, 26);
-        pnlForm.add(lbl);
-        field.setBounds(fieldX, y, fieldW, 26);
-        pnlForm.add(field);
-    }
-
-    private void addCombo(String text, int lblX, int y,
-                          javax.swing.JComboBox<String> combo, int cmbX, int cmbW) {
-        javax.swing.JLabel lbl = new javax.swing.JLabel(text);
-        lbl.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
-        lbl.setBounds(lblX, y, cmbX - lblX - 2, 26);
-        pnlForm.add(lbl);
-        combo.setBounds(cmbX, y, cmbW, 26);
-        pnlForm.add(combo);
     }
 
     @SuppressWarnings("unchecked")
@@ -104,7 +30,35 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
 
         lblTitle = new javax.swing.JLabel();
         scrollPane = new javax.swing.JScrollPane();
+        tblStudents = new javax.swing.JTable();
         pnlForm = new javax.swing.JPanel();
+        lblLrn = new javax.swing.JLabel();
+        txtLrn = new javax.swing.JTextField();
+        lblFirst = new javax.swing.JLabel();
+        txtFirst = new javax.swing.JTextField();
+        lblMiddle = new javax.swing.JLabel();
+        txtMiddle = new javax.swing.JTextField();
+        lblLast = new javax.swing.JLabel();
+        txtLast = new javax.swing.JTextField();
+        lblBirth = new javax.swing.JLabel();
+        txtBirth = new javax.swing.JTextField();
+        lblGenderKey = new javax.swing.JLabel();
+        cmbGender = new javax.swing.JComboBox<>();
+        lblAddress = new javax.swing.JLabel();
+        txtAddress = new javax.swing.JTextField();
+        lblContact = new javax.swing.JLabel();
+        txtContact = new javax.swing.JTextField();
+        lblEmail = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
+        lblGradeKey = new javax.swing.JLabel();
+        cmbGrade = new javax.swing.JComboBox<>();
+        lblStrandKey = new javax.swing.JLabel();
+        cmbStrand = new javax.swing.JComboBox<>();
+        lblTypeKey = new javax.swing.JLabel();
+        cmbType = new javax.swing.JComboBox<>();
+        lblSY = new javax.swing.JLabel();
+        txtSchoolYear = new javax.swing.JTextField();
+        lblHint = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
         btnNew = new javax.swing.JButton();
@@ -124,10 +78,148 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         lblTitle.setText("Enrollment Records (CRUD)");
         getContentPane().add(lblTitle);
         lblTitle.setBounds(20, 10, 600, 32);
+
+        tblStudents.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblStudents.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "LRN", "Full Name", "Gender", "Grade", "Strand", "Type", "School Year"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblStudents.setRowHeight(24);
+        tblStudents.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollPane.setViewportView(tblStudents);
+
         getContentPane().add(scrollPane);
         scrollPane.setBounds(20, 55, 1030, 220);
 
         pnlForm.setBackground(new java.awt.Color(255, 240, 245));
+        pnlForm.setLayout(null);
+
+        lblLrn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblLrn.setText("LRN:");
+        pnlForm.add(lblLrn);
+        lblLrn.setBounds(15, 20, 100, 24);
+
+        pnlForm.add(txtLrn);
+        txtLrn.setBounds(115, 20, 200, 28);
+
+        lblFirst.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblFirst.setText("First Name:");
+        pnlForm.add(lblFirst);
+        lblFirst.setBounds(335, 20, 90, 24);
+
+        pnlForm.add(txtFirst);
+        txtFirst.setBounds(425, 20, 150, 28);
+
+        lblMiddle.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMiddle.setText("Middle:");
+        pnlForm.add(lblMiddle);
+        lblMiddle.setBounds(590, 20, 55, 24);
+
+        pnlForm.add(txtMiddle);
+        txtMiddle.setBounds(645, 20, 90, 28);
+
+        lblLast.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblLast.setText("Last Name:");
+        pnlForm.add(lblLast);
+        lblLast.setBounds(15, 60, 100, 24);
+
+        pnlForm.add(txtLast);
+        txtLast.setBounds(115, 60, 200, 28);
+
+        lblBirth.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblBirth.setText("Birthdate:");
+        pnlForm.add(lblBirth);
+        lblBirth.setBounds(335, 60, 90, 24);
+
+        txtBirth.setToolTipText("yyyy-MM-dd");
+        pnlForm.add(txtBirth);
+        txtBirth.setBounds(425, 60, 150, 28);
+
+        lblGenderKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblGenderKey.setText("Gender:");
+        pnlForm.add(lblGenderKey);
+        lblGenderKey.setBounds(590, 60, 55, 24);
+
+        cmbGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "Male", "Female" }));
+        pnlForm.add(cmbGender);
+        cmbGender.setBounds(645, 60, 90, 28);
+
+        lblAddress.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblAddress.setText("Address:");
+        pnlForm.add(lblAddress);
+        lblAddress.setBounds(15, 100, 100, 24);
+
+        pnlForm.add(txtAddress);
+        txtAddress.setBounds(115, 100, 460, 28);
+
+        lblContact.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblContact.setText("Contact:");
+        pnlForm.add(lblContact);
+        lblContact.setBounds(590, 100, 55, 24);
+
+        pnlForm.add(txtContact);
+        txtContact.setBounds(645, 100, 90, 28);
+
+        lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblEmail.setText("Email:");
+        pnlForm.add(lblEmail);
+        lblEmail.setBounds(15, 140, 100, 24);
+
+        pnlForm.add(txtEmail);
+        txtEmail.setBounds(115, 140, 460, 28);
+
+        lblGradeKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblGradeKey.setText("Grade:");
+        pnlForm.add(lblGradeKey);
+        lblGradeKey.setBounds(15, 180, 55, 24);
+
+        cmbGrade.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "11", "12" }));
+        pnlForm.add(cmbGrade);
+        cmbGrade.setBounds(75, 180, 80, 28);
+
+        lblStrandKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblStrandKey.setText("Strand:");
+        pnlForm.add(lblStrandKey);
+        lblStrandKey.setBounds(170, 180, 55, 24);
+
+        cmbStrand.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "STEM", "ABM", "HUMSS", "ICT" }));
+        pnlForm.add(cmbStrand);
+        cmbStrand.setBounds(230, 180, 110, 28);
+
+        lblTypeKey.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblTypeKey.setText("Type:");
+        pnlForm.add(lblTypeKey);
+        lblTypeKey.setBounds(355, 180, 55, 24);
+
+        cmbType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "", "New Enrollee", "Continuing", "Transferee" }));
+        pnlForm.add(cmbType);
+        cmbType.setBounds(415, 180, 150, 28);
+
+        lblSY.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblSY.setText("School Year:");
+        pnlForm.add(lblSY);
+        lblSY.setBounds(580, 180, 80, 24);
+
+        pnlForm.add(txtSchoolYear);
+        txtSchoolYear.setBounds(660, 180, 75, 28);
+
+        lblHint.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
+        lblHint.setForeground(new java.awt.Color(70, 30, 50));
+        lblHint.setText("<html><i>Tip: Birthdate format yyyy-MM-dd. Click a row in the table above to fill the form for editing.</i></html>");
+        pnlForm.add(lblHint);
+        lblHint.setBounds(15, 225, 720, 40);
+
         getContentPane().add(pnlForm);
         pnlForm.setBounds(20, 290, 750, 290);
 
@@ -307,7 +399,18 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
                     "Missing", JOptionPane.WARNING_MESSAGE);
             return false;
         }
+        if (isBlank(s.getGender()) || isBlank(s.getGradeLevel())
+                || isBlank(s.getStrand()) || isBlank(s.getEnrolleeType())) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select Gender, Grade, Strand, and Enrollee Type.",
+                    "Missing", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
         return true;
+    }
+
+    private static boolean isBlank(String v) {
+        return v == null || v.trim().isEmpty();
     }
 
     private void loadTable() {
@@ -390,25 +493,38 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JLabel lblInfo;
-    private javax.swing.JLabel lblTitle;
-    private javax.swing.JPanel pnlForm;
-    private javax.swing.JScrollPane scrollPane;
-    private javax.swing.JTextField txtSearch;
-    // End of variables declaration//GEN-END:variables
-
-    private javax.swing.JTable tblStudents;
-    private javax.swing.JTextField txtLrn;
-    private javax.swing.JTextField txtFirst;
-    private javax.swing.JTextField txtMiddle;
-    private javax.swing.JTextField txtLast;
-    private javax.swing.JTextField txtBirth;
-    private javax.swing.JTextField txtAddress;
-    private javax.swing.JTextField txtContact;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtSchoolYear;
     private javax.swing.JComboBox<String> cmbGender;
     private javax.swing.JComboBox<String> cmbGrade;
     private javax.swing.JComboBox<String> cmbStrand;
     private javax.swing.JComboBox<String> cmbType;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblBirth;
+    private javax.swing.JLabel lblContact;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblFirst;
+    private javax.swing.JLabel lblGenderKey;
+    private javax.swing.JLabel lblGradeKey;
+    private javax.swing.JLabel lblHint;
+    private javax.swing.JLabel lblInfo;
+    private javax.swing.JLabel lblLast;
+    private javax.swing.JLabel lblLrn;
+    private javax.swing.JLabel lblMiddle;
+    private javax.swing.JLabel lblSY;
+    private javax.swing.JLabel lblStrandKey;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblTypeKey;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JScrollPane scrollPane;
+    private javax.swing.JTable tblStudents;
+    private javax.swing.JTextField txtAddress;
+    private javax.swing.JTextField txtBirth;
+    private javax.swing.JTextField txtContact;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtFirst;
+    private javax.swing.JTextField txtLast;
+    private javax.swing.JTextField txtLrn;
+    private javax.swing.JTextField txtMiddle;
+    private javax.swing.JTextField txtSchoolYear;
+    private javax.swing.JTextField txtSearch;
+    // End of variables declaration//GEN-END:variables
 }

@@ -14,23 +14,9 @@ public class ArchiveFrame extends javax.swing.JFrame {
 
     public ArchiveFrame() {
         initComponents();
-        buildTable();
         applyTheme();
         setLocationRelativeTo(null);
         load();
-    }
-
-    private void buildTable() {
-        tblArchive = new javax.swing.JTable();
-        tblArchive.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
-        tblArchive.setModel(new javax.swing.table.DefaultTableModel(
-                new Object[][]{},
-                new String[]{"ID", "LRN", "Full Name", "Gender", "Grade", "Strand", "Type", "School Year"}
-        ) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-        });
-        tblArchive.setRowHeight(24);
-        scrollPane.setViewportView(tblArchive);
     }
 
     @SuppressWarnings("unchecked")
@@ -40,6 +26,7 @@ public class ArchiveFrame extends javax.swing.JFrame {
         lblTitle = new javax.swing.JLabel();
         lblSub = new javax.swing.JLabel();
         scrollPane = new javax.swing.JScrollPane();
+        tblArchive = new javax.swing.JTable();
         btnRestore = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
@@ -59,6 +46,26 @@ public class ArchiveFrame extends javax.swing.JFrame {
         lblSub.setText("<html>Records here are <i>soft-deleted</i>. Admin can <b>Restore</b> them back to active enrollment, or <b>Permanently Delete</b> (this is the system's only true delete).</html>");
         getContentPane().add(lblSub);
         lblSub.setBounds(20, 45, 860, 50);
+
+        tblArchive.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblArchive.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "LRN", "Full Name", "Gender", "Grade", "Strand", "Type", "School Year"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblArchive.setRowHeight(24);
+        scrollPane.setViewportView(tblArchive);
+
         getContentPane().add(scrollPane);
         scrollPane.setBounds(20, 110, 860, 290);
 
@@ -159,7 +166,6 @@ public class ArchiveFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblSub;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JScrollPane scrollPane;
-    // End of variables declaration//GEN-END:variables
-
     private javax.swing.JTable tblArchive;
+    // End of variables declaration//GEN-END:variables
 }
