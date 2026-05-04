@@ -263,7 +263,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
 
         lblHint.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
         lblHint.setForeground(new java.awt.Color(70, 30, 50));
-        lblHint.setText("<html><i>Tip: Click a row in the table to load the full record. Pick an Account to link a student login - leave blank to keep unlinked.</i></html>");
+        lblHint.setText("<html><i>Tip: Click a row to load the record. The Account list shows only student logins that are not yet linked to another record. Leave blank to keep unlinked.</i></html>");
         pnlForm.add(lblHint);
         lblHint.setBounds(15, 255, 720, 40);
 
@@ -373,6 +373,14 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {
         Student s = readForm();
         if (!validate(s)) return;
+        if (s.getUserId() > 0 && userDao.isUserLinkedElsewhere(s.getUserId(), 0)) {
+            JOptionPane.showMessageDialog(this,
+                    "This account is already linked to another enrollment record.\n"
+                  + "Pick a different account or leave it blank.",
+                    "Account already linked", JOptionPane.WARNING_MESSAGE);
+            loadAccounts();
+            return;
+        }
         int id = dao.insert(s);
         if (id > 0) {
             JOptionPane.showMessageDialog(this, "Student added.");
@@ -392,6 +400,14 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         Student s = readForm();
         s.setStudentId(selectedId);
         if (!validate(s)) return;
+        if (s.getUserId() > 0 && userDao.isUserLinkedElsewhere(s.getUserId(), selectedId)) {
+            JOptionPane.showMessageDialog(this,
+                    "This account is already linked to another enrollment record.\n"
+                  + "Pick a different account or leave it blank.",
+                    "Account already linked", JOptionPane.WARNING_MESSAGE);
+            loadAccounts(selectedId > 0 ? dao.findById(selectedId).getUserId() : 0);
+            return;
+        }
         if (dao.update(s)) {
             JOptionPane.showMessageDialog(this, "Updated.");
             loadTable();
@@ -439,9 +455,18 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
     }
 
     private void loadAccounts() {
+        loadAccounts(0);
+    }
+
+    /**
+     * Reload the Account dropdown with only-unlinked student users, plus the
+     * user already linked to the currently-loaded record (so editing keeps
+     * showing the existing link).
+     */
+    private void loadAccounts(int includeUserId) {
         DefaultComboBoxModel<UserRow> m = new DefaultComboBoxModel<>();
         m.addElement(NO_ACCOUNT);
-        for (UserRow u : userDao.listStudentUsers()) m.addElement(u);
+        for (UserRow u : userDao.listAvailableStudentUsers(includeUserId)) m.addElement(u);
         cmbAccount.setModel(m);
     }
 
@@ -512,6 +537,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
             return;
         }
         selectedId = s.getStudentId();
+        loadAccounts(s.getUserId());
         txtLrn.setText(safe(s.getLrn()));
         txtFirst.setText(safe(s.getFirstName()));
         txtMiddle.setText(safe(s.getMiddleName()));
@@ -572,6 +598,7 @@ public class EnrollmentManagerFrame extends javax.swing.JFrame {
         cmbGrade.setSelectedIndex(0);
         cmbStrand.setSelectedIndex(0);
         cmbType.setSelectedIndex(0);
+        loadAccounts();
         if (cmbAccount.getItemCount() > 0) cmbAccount.setSelectedIndex(0);
         tblStudents.clearSelection();
     }

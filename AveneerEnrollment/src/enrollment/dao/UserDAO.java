@@ -76,22 +76,59 @@ public class UserDAO {
 
     /** Returns all users with role STUDENT, for linking to a student record. */
     public List<UserRow> listStudentUsers() {
+        return listAvailableStudentUsers(0);
+    }
+
+    /**
+     * Returns student-role users that are NOT yet linked to any enrollment
+     * record, plus the user whose id equals {@code includeUserId} (so the
+     * currently-selected record's link still appears in the dropdown).
+     */
+    public List<UserRow> listAvailableStudentUsers(int includeUserId) {
         List<UserRow> list = new ArrayList<>();
-        String sql = "SELECT user_id, username, full_name FROM users "
-                   + "WHERE role = 'STUDENT' ORDER BY username";
+        String sql = "SELECT u.user_id, u.username, u.full_name FROM users u "
+                   + "WHERE u.role = 'STUDENT' AND ("
+                   + "  u.user_id = ? "
+                   + "  OR u.user_id NOT IN ("
+                   + "    SELECT user_id FROM students WHERE user_id IS NOT NULL"
+                   + "  )"
+                   + ") ORDER BY u.username";
         try (Connection c = DBConnection.get();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                list.add(new UserRow(
-                        rs.getInt("user_id"),
-                        rs.getString("username"),
-                        rs.getString("full_name")));
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, includeUserId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(new UserRow(
+                            rs.getInt("user_id"),
+                            rs.getString("username"),
+                            rs.getString("full_name")));
+                }
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
         return list;
+    }
+
+    /**
+     * Returns true if {@code userId} is already linked to another enrollment
+     * record (any record except the one with id {@code excludeStudentId}).
+     * Used as a defensive check on Save/Update.
+     */
+    public boolean isUserLinkedElsewhere(int userId, int excludeStudentId) {
+        if (userId <= 0) return false;
+        String sql = "SELECT 1 FROM students WHERE user_id = ? AND student_id <> ?";
+        try (Connection c = DBConnection.get();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setInt(2, excludeStudentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return false;
     }
 
     public boolean usernameExists(String username) {

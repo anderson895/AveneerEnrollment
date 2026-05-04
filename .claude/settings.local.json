@@ -10,7 +10,8 @@
       "Bash(javac -d /tmp/aveneer-test -cp \"src\" -sourcepath src src/enrollment/ui/AdminDashboard.java src/enrollment/ui/StudentDashboard.java src/enrollment/ui/EnrollmentManagerFrame.java)",
       "Bash(javac -d /tmp/aveneer-test -cp \"src\" -sourcepath src src/enrollment/ui/EnrollmentManagerFrame.java)",
       "Read(//c/Users/Desktop/Downloads/projects/ShamilleElvi/xc3/xb1aAmongan/AveneerEnrollment/src/enrollment/ui/**)",
-      "Read(//c/Users/Desktop/Downloads/projects/**)"
+      "Read(//c/Users/Desktop/Downloads/projects/**)",
+      "Bash(javac -d /tmp/aveneer_check -cp \"src\" src/enrollment/dao/UserDAO.java src/enrollment/dao/StudentDAO.java src/enrollment/ui/EnrollmentManagerFrame.java)"
     ]
   }
 }
