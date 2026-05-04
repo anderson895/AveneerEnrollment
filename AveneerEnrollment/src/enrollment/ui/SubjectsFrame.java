@@ -144,11 +144,21 @@ public class SubjectsFrame extends javax.swing.JFrame {
         btnBack.setForeground(new java.awt.Color(70, 30, 50));
         btnBack.setText("Back");
         btnBack.setFocusPainted(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
         getContentPane().add(btnBack);
         btnBack.setBounds(20, 475, 160, 36);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        backToDashboard();
+    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {
         load();
